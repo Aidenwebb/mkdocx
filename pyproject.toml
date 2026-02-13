@@ -1,0 +1,33 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mkdocx"
+version = "0.1.0"
+description = "Export MkDocs Material markdown files to clean DOCX documents using pandoc"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+dependencies = [
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+postprocess = ["python-docx>=1.0"]
+dev = [
+    "pytest>=8.0",
+    "python-docx>=1.0",
+]
+
+[project.scripts]
+mkdocx = "mkdocx.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mkdocx"]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0.2",
+    "python-docx>=1.2.0",
+]
