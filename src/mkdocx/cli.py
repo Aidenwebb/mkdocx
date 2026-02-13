@@ -3,6 +3,7 @@
 import argparse
 import subprocess
 import sys
+from importlib.metadata import version
 from pathlib import Path
 
 from .config import find_pandoc, find_project_root, load_mkdocs_config
@@ -26,6 +27,11 @@ def build_parser():
     parser = argparse.ArgumentParser(
         prog="mkdocx",
         description="Export MkDocs markdown to DOCX",
+    )
+    parser.add_argument(
+        "-v", "--version",
+        action="version",
+        version=f"%(prog)s {version('mkdocx')}",
     )
     parser.add_argument("input", help="Path to a markdown file or directory")
 
