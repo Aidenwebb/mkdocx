@@ -1,4 +1,28 @@
-"""DOCX post-processing: table font adjustments."""
+"""DOCX post-processing: table adjustments."""
+
+
+def disable_banded_columns(docx_path):
+    """Turn off the 'Banded Columns' table style option on every table."""
+    try:
+        from docx import Document
+        from docx.oxml.ns import qn
+    except ImportError:
+        return
+
+    doc = Document(str(docx_path))
+    modified = False
+
+    for table in doc.tables:
+        tbl_pr = table._tbl.tblPr
+        if tbl_pr is None:
+            continue
+        tbl_look = tbl_pr.find(qn("w:tblLook"))
+        if tbl_look is not None:
+            tbl_look.set(qn("w:noVBand"), "1")
+            modified = True
+
+    if modified:
+        doc.save(str(docx_path))
 
 
 def shrink_wide_tables(docx_path, min_cols=4, font_pt=9):

@@ -83,7 +83,8 @@ class TestExportFile:
         output = tmp_path / "out" / "test.docx"
 
         with patch("mkdocx.export.subprocess.run") as mock_run, \
-             patch("mkdocx.export.shrink_wide_tables"):
+             patch("mkdocx.export.shrink_wide_tables"), \
+             patch("mkdocx.export.disable_banded_columns"):
             export_file(
                 md, output,
                 pandoc_bin="/usr/bin/pandoc",
@@ -110,7 +111,8 @@ class TestExportFile:
         output = tmp_path / "deep" / "nested" / "test.docx"
 
         with patch("mkdocx.export.subprocess.run"), \
-             patch("mkdocx.export.shrink_wide_tables"):
+             patch("mkdocx.export.shrink_wide_tables"), \
+             patch("mkdocx.export.disable_banded_columns"):
             export_file(
                 md, output,
                 pandoc_bin="pandoc",
@@ -130,6 +132,7 @@ class TestExportFile:
 
         with patch("mkdocx.export.subprocess.run") as mock_run, \
              patch("mkdocx.export.shrink_wide_tables"), \
+             patch("mkdocx.export.disable_banded_columns"), \
              patch("mkdocx.export._lua_filter_path") as mock_filter:
             mock_filter_path = MagicMock()
             mock_filter_path.is_file.return_value = True
@@ -156,7 +159,8 @@ class TestExportFile:
         output = tmp_path / "out" / "test.docx"
 
         with patch("mkdocx.export.subprocess.run") as mock_run, \
-             patch("mkdocx.export.shrink_wide_tables"):
+             patch("mkdocx.export.shrink_wide_tables"), \
+             patch("mkdocx.export.disable_banded_columns"):
             export_file(
                 md, output,
                 pandoc_bin="pandoc",

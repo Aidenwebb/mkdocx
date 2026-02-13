@@ -5,7 +5,7 @@ import tempfile
 from importlib import resources
 from pathlib import Path
 
-from .postprocess import shrink_wide_tables
+from .postprocess import disable_banded_columns, shrink_wide_tables
 from .preprocess import parse_frontmatter, preprocess_markdown
 
 
@@ -63,5 +63,6 @@ def export_file(input_path, output_path, *, pandoc_bin, project_root,
 
         subprocess.run(cmd, check=True)
 
+    disable_banded_columns(output_path)
     shrink_wide_tables(output_path)
     print(f"Exported: {output_path}")
