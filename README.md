@@ -7,6 +7,18 @@ Converts MkDocs markdown files into standard DOCX documents ready to be pasted i
 ## Installation
 
 ```bash
+uv tool install mkdocx
+```
+
+With support for post-processing wide tables
+
+```bash
+uv tool install mkdocx[postprocess]
+```
+
+### Installation From Source
+
+```bash
 uv tool install .
 ```
 
@@ -16,7 +28,7 @@ With support for post-processing wide tables
 uv tool install .[postprocess]
 ```
 
-Or for development:
+### Installation for Development
 
 ```bash
 uv pip install -e ".[dev]"
