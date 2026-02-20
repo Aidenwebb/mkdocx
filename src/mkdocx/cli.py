@@ -29,7 +29,8 @@ def build_parser():
         description="Export MkDocs markdown to DOCX",
     )
     parser.add_argument(
-        "-v", "--version",
+        "-v",
+        "--version",
         action="version",
         version=f"%(prog)s {version('mkdocx')}",
     )
@@ -37,11 +38,13 @@ def build_parser():
 
     output_group = parser.add_mutually_exclusive_group()
     output_group.add_argument(
-        "-o", "--output",
+        "-o",
+        "--output",
         help="Output DOCX path (single file only)",
     )
     output_group.add_argument(
-        "-of", "--output-folder",
+        "-of",
+        "--output-folder",
         nargs="?",
         const=DEFAULT_OUTPUT_FOLDER,
         default=None,
@@ -49,7 +52,8 @@ def build_parser():
     )
 
     parser.add_argument(
-        "-t", "--tag",
+        "-t",
+        "--tag",
         help="Filter by frontmatter tag (directory mode only)",
     )
     parser.add_argument(
@@ -116,7 +120,7 @@ def main(argv=None):
 
         if args.add_gitignore:
             gitignore = output_path.parent / ".gitignore"
-            gitignore.write_text("*\n", encoding="utf-8")
+            gitignore.write_text("*.*\n", encoding="utf-8")
 
     # ----- Directory mode -----
     elif input_path.is_dir():
