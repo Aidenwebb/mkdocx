@@ -50,6 +50,16 @@ class TestBuildParser:
         args = parser.parse_args(["file.md", "--preserve-heading-numbers"])
         assert args.preserve_heading_numbers is True
 
+    def test_add_gitignore_default_false(self):
+        parser = build_parser()
+        args = parser.parse_args(["file.md"])
+        assert args.add_gitignore is False
+
+    def test_add_gitignore_flag(self):
+        parser = build_parser()
+        args = parser.parse_args(["file.md", "--add-gitignore"])
+        assert args.add_gitignore is True
+
 
 class TestMainErrorCases:
     def test_tag_with_file_input(self, tmp_path, monkeypatch):

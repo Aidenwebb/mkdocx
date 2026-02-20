@@ -62,6 +62,11 @@ def build_parser():
         action="store_true",
         help="Keep leading numbers in headings (e.g. '1. Introduction')",
     )
+    parser.add_argument(
+        "--add-gitignore",
+        action="store_true",
+        help="Create a .gitignore in the output folder to ignore all exported files",
+    )
     return parser
 
 
@@ -109,6 +114,10 @@ def main(argv=None):
 
         export_file(input_path, output_path, **export_kwargs)
 
+        if args.add_gitignore:
+            gitignore = output_path.parent / ".gitignore"
+            gitignore.write_text("*\n", encoding="utf-8")
+
     # ----- Directory mode -----
     elif input_path.is_dir():
         if args.output:
@@ -146,6 +155,11 @@ def main(argv=None):
             except subprocess.CalledProcessError as e:
                 print(f"Error exporting {md_file}: {e}", file=sys.stderr)
                 errors += 1
+
+        if args.add_gitignore:
+            gitignore = output_folder / ".gitignore"
+            gitignore.parent.mkdir(parents=True, exist_ok=True)
+            gitignore.write_text("*\n", encoding="utf-8")
 
         summary = f"\nExported {exported}/{exported + errors} file(s)"
         if args.tag:
